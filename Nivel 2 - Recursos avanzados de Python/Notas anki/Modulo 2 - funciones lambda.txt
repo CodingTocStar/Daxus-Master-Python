@@ -1,0 +1,18 @@
+#separator:Semicolon
+#html:false
+¿Cuál es la sintaxis básica de una list comprehension en Python?;[expresion for elemento in iterable]
+En una list comprehension, ¿dónde se coloca el if cuando se quiere filtrar elementos?;Al final, después del for: [x for x in iterable if condicion]
+¿Qué diferencia hay entre escribir [x > 3 for x in numeros] y [x for x in numeros if x > 3]?;La primera devuelve una lista de booleanos (True o False), mientras que la segunda filtra y devuelve solo los números mayores a 3
+¿Cómo se invierten claves y valores de un diccionario dic_original usando dict comprehension?;{v: k for k, v in dic_original.items()}
+En una dict comprehension, ¿dónde va el bloque if ... else ... cuando decide qué valor asignar a cada clave?;Antes del for: {clave: valor_si_true if condicion else valor_si_false for x in iterable}
+¿Qué es una función lambda en Python y cuál es su sintaxis?;Es una función anónima de una sola línea con la sintaxis: lambda argumentos: expresion
+¿Cuál es el propósito principal de lambda y cuándo conviene usar def en su lugar?;Se usa para pasar funciones rápidas de un solo uso a otras funciones (como map o filter). Conviene usar def cuando la lógica es compleja o requiere varias líneas
+¿Qué hace map(funcion, iterable) y qué tipo de objeto devuelve?;Aplica una función a cada elemento del iterable y devuelve un objeto iterador (suele envolverse en list() para ver el resultado)
+¿Cómo convertir todas las cadenas de una lista palabras a mayúsculas usando map() y lambda?;list(map(lambda p: p.upper(), palabras))
+¿Por qué falla list(map(palabras.upper(), palabras))?;Porque palabras es una lista (no tiene método .upper()) y map() espera recibir una función que actúe sobre cada elemento individual
+¿Qué hace filter(funcion, iterable) y qué tipo de valor debe devolver su función?;Examina cada elemento y devuelve un iterador solo con los elementos donde la función devuelve True (booleano)
+¿Cómo filtrar solo los números impares de una lista numeros con filter() y lambda?;list(filter(lambda n: n % 2 != 0, numeros))
+¿Qué hace reduce() y desde qué módulo de Python se importa?;Combina los elementos de forma acumulativa hasta obtener un único valor. Se importa con: from functools import reduce
+¿Cuántos argumentos recibe la función que se le pasa a reduce() y para qué sirve el tercer parámetro opcional?;Recibe exactamente dos argumentos (acumulador y elemento actual). El tercer parámetro opcional es un valor inicial (semilla) para arrancar la acumulación
+¿Qué diferencia principal hay entre sorted(lista) y el método lista.sort()?;sorted() no modifica el iterable original y devuelve una nueva lista ordenada, mientras que .sort() modifica la lista original directamente
+¿Para qué sirven los parámetros key y reverse=True en sorted()?;key recibe una función de un argumento que define el criterio de ordenamiento (por ejemplo len o una tupla), y reverse=True invierte el orden a descendente
